@@ -1,0 +1,353 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 1000,
+ "windowMinHeight": 660,
+ "windowMaxWidth": 1000,
+ "windowMaxHeight": 660,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [
+  "onLoad"
+ ],
+ "windowTitle": "契約一覧",
+ "method": "method.4dm",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "txtHeader": {
+     "type": "text",
+     "text": "契約一覧",
+     "left": 20,
+     "top": 16,
+     "width": 220,
+     "height": 22,
+     "fontSize": 16,
+     "fontWeight": "bold"
+    },
+    "btnBack": {
+     "type": "button",
+     "text": "戻る",
+     "left": 900,
+     "top": 12,
+     "width": 80,
+     "height": 26,
+     "action": "cancel"
+    },
+    "inpSearch": {
+     "type": "input",
+     "dataSource": "Form.search",
+     "dataSourceTypeHint": "text",
+     "left": 20,
+     "top": 46,
+     "width": 280,
+     "height": 24,
+     "method": "ObjectMethods/inpSearch.4dm",
+     "events": [
+      "onAfterKeystroke"
+     ]
+    },
+    "lbContracts": {
+     "type": "listbox",
+     "listboxType": "collection",
+     "dataSource": "Form.contractRows",
+     "currentItemSource": "Form.selectedRow",
+     "left": 20,
+     "top": 78,
+     "width": 280,
+     "height": 520,
+     "rowHeight": "30px",
+     "verticalAlign": "middle",
+     "resizingMode": "legacy",
+     "columns": [
+      {
+       "name": "colName",
+       "dataSource": "This.name",
+       "width": 120,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrName",
+        "text": "契約名"
+       }
+      },
+      {
+       "name": "colStart",
+       "dataSource": "This.startDate",
+       "width": 80,
+       "minWidth": 50,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrStart",
+        "text": "開始日"
+       }
+      },
+      {
+       "name": "colEnd",
+       "dataSource": "This.endDate",
+       "width": 80,
+       "minWidth": 50,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrEnd",
+        "text": "終了日"
+       }
+      }
+     ],
+     "method": "ObjectMethods/lbContracts.4dm",
+     "events": [
+      "onSelectionChange"
+     ]
+    },
+    "btnNew": {
+     "type": "button",
+     "text": "新規",
+     "left": 20,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnNew.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnSave": {
+     "type": "button",
+     "text": "保存",
+     "left": 120,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnSave.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnDelete": {
+     "type": "button",
+     "text": "削除",
+     "left": 220,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnDelete.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "lblProperty": {
+     "type": "text",
+     "text": "物件",
+     "left": 330,
+     "top": 60,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "dropProperty": {
+     "type": "dropdown",
+     "dataSource": "Form.propertyDrop",
+     "dataSourceTypeHint": "object",
+     "left": 440,
+     "top": 56,
+     "width": 210,
+     "height": 26
+    },
+    "lblName": {
+     "type": "text",
+     "text": "契約名",
+     "left": 330,
+     "top": 96,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpName": {
+     "type": "input",
+     "dataSource": "Form.d.name",
+     "dataSourceTypeHint": "text",
+     "left": 440,
+     "top": 92,
+     "width": 210,
+     "height": 24
+    },
+    "lblStart": {
+     "type": "text",
+     "text": "開始日",
+     "left": 330,
+     "top": 132,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpStart": {
+     "type": "input",
+     "dataSource": "Form.d.startDate",
+     "dataSourceTypeHint": "date",
+     "left": 440,
+     "top": 128,
+     "width": 120,
+     "height": 24
+    },
+    "lblEnd": {
+     "type": "text",
+     "text": "終了日",
+     "left": 330,
+     "top": 168,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpEnd": {
+     "type": "input",
+     "dataSource": "Form.d.endDate",
+     "dataSourceTypeHint": "date",
+     "left": 440,
+     "top": 164,
+     "width": 120,
+     "height": 24
+    },
+    "lblRent": {
+     "type": "text",
+     "text": "賃料",
+     "left": 330,
+     "top": 204,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpRent": {
+     "type": "input",
+     "dataSource": "Form.d.rent",
+     "dataSourceTypeHint": "number",
+     "left": 440,
+     "top": 200,
+     "width": 120,
+     "height": 24,
+     "numberFormat": "###,##0"
+    },
+    "lblFeeRate": {
+     "type": "text",
+     "text": "手数料率（%）",
+     "left": 330,
+     "top": 240,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpFeeRate": {
+     "type": "input",
+     "dataSource": "Form.d.feeRatePct",
+     "dataSourceTypeHint": "number",
+     "left": 440,
+     "top": 236,
+     "width": 60,
+     "height": 24
+    },
+    "lblFee": {
+     "type": "text",
+     "text": "手数料",
+     "left": 330,
+     "top": 276,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpFee": {
+     "type": "input",
+     "dataSource": "Form.d.fee",
+     "dataSourceTypeHint": "number",
+     "left": 440,
+     "top": 272,
+     "width": 120,
+     "height": 24,
+     "numberFormat": "###,##0",
+     "enterable": false,
+     "focusable": false
+    },
+    "lblRemaining": {
+     "type": "text",
+     "text": "残り日数",
+     "left": 330,
+     "top": 312,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpRemaining": {
+     "type": "input",
+     "dataSource": "Form.d.remainingDays",
+     "dataSourceTypeHint": "integer",
+     "left": 440,
+     "top": 308,
+     "width": 80,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblLastInv": {
+     "type": "text",
+     "text": "最終請求日",
+     "left": 330,
+     "top": 348,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpLastInv": {
+     "type": "input",
+     "dataSource": "Form.d.lastInvoicedDate",
+     "dataSourceTypeHint": "date",
+     "left": 440,
+     "top": 344,
+     "width": 120,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblNote": {
+     "type": "text",
+     "text": "備考",
+     "left": 330,
+     "top": 384,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpNote": {
+     "type": "input",
+     "dataSource": "Form.d.note",
+     "dataSourceTypeHint": "text",
+     "left": 440,
+     "top": 380,
+     "width": 210,
+     "height": 100,
+     "multiline": "yes",
+     "wordwrap": "normal"
+    },
+    "btnCreateInvoice": {
+     "type": "button",
+     "text": "請求書を作成",
+     "left": 330,
+     "top": 608,
+     "width": 140,
+     "height": 28,
+     "method": "ObjectMethods/btnCreateInvoice.4dm",
+     "events": [
+      "onClick"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 560,
+ "windowMinHeight": 420,
+ "windowMaxWidth": 560,
+ "windowMaxHeight": 420,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [
+  "onLoad"
+ ],
+ "windowTitle": "不動産管理",
+ "method": "method.4dm",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "bgRect": {
+     "type": "rectangle",
+     "top": 0,
+     "left": 0,
+     "width": 560,
+     "height": 420,
+     "fill": "#F4F7F4",
+     "stroke": "#F4F7F4",
+     "sizingX": "grow",
+     "sizingY": "grow"
+    },
+    "txtTitle": {
+     "type": "text",
+     "text": "不動産管理",
+     "left": 20,
+     "top": 44,
+     "width": 520,
+     "height": 40,
+     "fontSize": 30,
+     "fontWeight": "bold",
+     "textAlign": "center"
+    },
+    "txtSub": {
+     "type": "text",
+     "text": "4D 移植版 — Claris サンプル App（不動産管理 app0126）",
+     "left": 20,
+     "top": 92,
+     "width": 520,
+     "height": 22,
+     "fontSize": 13,
+     "textAlign": "center",
+     "stroke": "#777777"
+    },
+    "btnCustomers": {
+     "type": "button",
+     "text": "顧客一覧",
+     "left": 180,
+     "top": 136,
+     "width": 200,
+     "height": 40,
+     "fontSize": 16,
+     "method": "ObjectMethods/btnCustomers.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnProperties": {
+     "type": "button",
+     "text": "物件一覧",
+     "left": 180,
+     "top": 186,
+     "width": 200,
+     "height": 40,
+     "fontSize": 16,
+     "method": "ObjectMethods/btnProperties.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnContracts": {
+     "type": "button",
+     "text": "契約一覧",
+     "left": 180,
+     "top": 236,
+     "width": 200,
+     "height": 40,
+     "fontSize": 16,
+     "method": "ObjectMethods/btnContracts.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnInvoices": {
+     "type": "button",
+     "text": "請求書一覧",
+     "left": 180,
+     "top": 286,
+     "width": 200,
+     "height": 40,
+     "fontSize": 16,
+     "method": "ObjectMethods/btnInvoices.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnSettings": {
+     "type": "button",
+     "text": "設　定",
+     "left": 180,
+     "top": 336,
+     "width": 200,
+     "height": 40,
+     "fontSize": 16,
+     "method": "ObjectMethods/btnSettings.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnAbout": {
+     "type": "button",
+     "text": "？ About",
+     "left": 30,
+     "top": 382,
+     "width": 100,
+     "height": 30,
+     "method": "ObjectMethods/btnAbout.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnClose": {
+     "type": "button",
+     "text": "閉じる",
+     "left": 430,
+     "top": 382,
+     "width": 100,
+     "height": 30,
+     "action": "cancel"
+    }
+   }
+  }
+ ],
+ "destination": "detailScreen"
+}

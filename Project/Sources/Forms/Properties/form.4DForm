@@ -1,0 +1,707 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 1000,
+ "windowMinHeight": 660,
+ "windowMaxWidth": 1000,
+ "windowMaxHeight": 660,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [
+  "onLoad"
+ ],
+ "windowTitle": "物件一覧",
+ "method": "method.4dm",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "txtHeader": {
+     "type": "text",
+     "text": "物件一覧",
+     "left": 20,
+     "top": 16,
+     "width": 220,
+     "height": 22,
+     "fontSize": 16,
+     "fontWeight": "bold"
+    },
+    "btnBack": {
+     "type": "button",
+     "text": "戻る",
+     "left": 900,
+     "top": 12,
+     "width": 80,
+     "height": 26,
+     "action": "cancel"
+    },
+    "inpSearch": {
+     "type": "input",
+     "dataSource": "Form.search",
+     "dataSourceTypeHint": "text",
+     "left": 20,
+     "top": 46,
+     "width": 280,
+     "height": 24,
+     "method": "ObjectMethods/inpSearch.4dm",
+     "events": [
+      "onAfterKeystroke"
+     ]
+    },
+    "lbProperties": {
+     "type": "listbox",
+     "listboxType": "collection",
+     "dataSource": "Form.propertyRows",
+     "currentItemSource": "Form.selectedRow",
+     "left": 20,
+     "top": 78,
+     "width": 280,
+     "height": 520,
+     "rowHeight": "30px",
+     "verticalAlign": "middle",
+     "resizingMode": "legacy",
+     "columns": [
+      {
+       "name": "colName",
+       "dataSource": "This.name",
+       "width": 140,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrName",
+        "text": "物件名"
+       }
+      },
+      {
+       "name": "colForm",
+       "dataSource": "This.propertyForm",
+       "width": 140,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrForm",
+        "text": "形式"
+       }
+      }
+     ],
+     "method": "ObjectMethods/lbProperties.4dm",
+     "events": [
+      "onSelectionChange"
+     ]
+    },
+    "btnNew": {
+     "type": "button",
+     "text": "新規",
+     "left": 20,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnNew.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnSave": {
+     "type": "button",
+     "text": "保存",
+     "left": 120,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnSave.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnDelete": {
+     "type": "button",
+     "text": "削除",
+     "left": 220,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnDelete.4dm",
+     "events": [
+      "onClick"
+     ]
+    }
+   }
+  },
+  {
+   "objects": {
+    "tabProps": {
+     "type": "tab",
+     "labels": [
+      "所有者情報",
+      "基本情報",
+      "利用者情報",
+      "契約情報",
+      "物件備考"
+     ],
+     "left": 330,
+     "top": 40,
+     "width": 420,
+     "height": 24,
+     "action": "gotoPage"
+    },
+    "lblOwnerDrop": {
+     "type": "text",
+     "text": "顧客（所有者）",
+     "left": 340,
+     "top": 92,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "dropOwner": {
+     "type": "dropdown",
+     "dataSource": "Form.customerDrop",
+     "dataSourceTypeHint": "object",
+     "left": 460,
+     "top": 88,
+     "width": 240,
+     "height": 26,
+     "method": "ObjectMethods/dropOwner.4dm",
+     "events": [
+      "onDataChange"
+     ]
+    },
+    "lblOwnerZip": {
+     "type": "text",
+     "text": "郵便番号",
+     "left": 340,
+     "top": 132,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerZip": {
+     "type": "input",
+     "dataSource": "Form.owner.zip",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 128,
+     "width": 200,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerAddress": {
+     "type": "text",
+     "text": "住所",
+     "left": 340,
+     "top": 168,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerAddress": {
+     "type": "input",
+     "dataSource": "Form.owner.address",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 164,
+     "width": 340,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerStreet": {
+     "type": "text",
+     "text": "番地以降",
+     "left": 340,
+     "top": 204,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerStreet": {
+     "type": "input",
+     "dataSource": "Form.owner.streetNumber",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 200,
+     "width": 340,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerBuilding": {
+     "type": "text",
+     "text": "建物",
+     "left": 340,
+     "top": 240,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerBuilding": {
+     "type": "input",
+     "dataSource": "Form.owner.building",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 236,
+     "width": 340,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerPhone": {
+     "type": "text",
+     "text": "電話番号",
+     "left": 340,
+     "top": 276,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerPhone": {
+     "type": "input",
+     "dataSource": "Form.owner.phone",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 272,
+     "width": 200,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerFax": {
+     "type": "text",
+     "text": "FAX",
+     "left": 340,
+     "top": 312,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerFax": {
+     "type": "input",
+     "dataSource": "Form.owner.fax",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 308,
+     "width": 200,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerMobile": {
+     "type": "text",
+     "text": "携帯電話",
+     "left": 340,
+     "top": 348,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerMobile": {
+     "type": "input",
+     "dataSource": "Form.owner.mobile",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 344,
+     "width": 200,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblOwnerEmail": {
+     "type": "text",
+     "text": "メールアドレス",
+     "left": 340,
+     "top": 384,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpOwnerEmail": {
+     "type": "input",
+     "dataSource": "Form.owner.email",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 380,
+     "width": 340,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    }
+   }
+  },
+  {
+   "objects": {
+    "lblName": {
+     "type": "text",
+     "text": "物件名",
+     "left": 340,
+     "top": 92,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpName": {
+     "type": "input",
+     "dataSource": "Form.d.name",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 88,
+     "width": 340,
+     "height": 24
+    },
+    "lblZip": {
+     "type": "text",
+     "text": "郵便番号",
+     "left": 340,
+     "top": 132,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpZip": {
+     "type": "input",
+     "dataSource": "Form.d.zip",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 128,
+     "width": 120,
+     "height": 24
+    },
+    "lblAddress": {
+     "type": "text",
+     "text": "住所",
+     "left": 340,
+     "top": 168,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpAddress": {
+     "type": "input",
+     "dataSource": "Form.d.address",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 164,
+     "width": 340,
+     "height": 24
+    },
+    "lblStreet": {
+     "type": "text",
+     "text": "番地以降",
+     "left": 340,
+     "top": 204,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpStreet": {
+     "type": "input",
+     "dataSource": "Form.d.streetNumber",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 200,
+     "width": 340,
+     "height": 24
+    },
+    "lblBuilding": {
+     "type": "text",
+     "text": "建物",
+     "left": 340,
+     "top": 240,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpBuilding": {
+     "type": "input",
+     "dataSource": "Form.d.building",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 236,
+     "width": 340,
+     "height": 24
+    },
+    "lblForm": {
+     "type": "text",
+     "text": "形式",
+     "left": 340,
+     "top": 276,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpForm": {
+     "type": "input",
+     "dataSource": "Form.d.propertyForm",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 272,
+     "width": 200,
+     "height": 24
+    }
+   }
+  },
+  {
+   "objects": {
+    "lblTenantName": {
+     "type": "text",
+     "text": "利用者名",
+     "left": 340,
+     "top": 92,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantName": {
+     "type": "input",
+     "dataSource": "Form.d.tenantName",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 88,
+     "width": 340,
+     "height": 24
+    },
+    "lblTenantZip": {
+     "type": "text",
+     "text": "郵便番号",
+     "left": 340,
+     "top": 132,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantZip": {
+     "type": "input",
+     "dataSource": "Form.d.tenantZip",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 128,
+     "width": 120,
+     "height": 24
+    },
+    "lblTenantAddress": {
+     "type": "text",
+     "text": "住所",
+     "left": 340,
+     "top": 168,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantAddress": {
+     "type": "input",
+     "dataSource": "Form.d.tenantAddress",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 164,
+     "width": 340,
+     "height": 24
+    },
+    "lblTenantStreet": {
+     "type": "text",
+     "text": "番地以降",
+     "left": 340,
+     "top": 204,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantStreet": {
+     "type": "input",
+     "dataSource": "Form.d.tenantStreetNumber",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 200,
+     "width": 340,
+     "height": 24
+    },
+    "lblTenantBuilding": {
+     "type": "text",
+     "text": "建物",
+     "left": 340,
+     "top": 240,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantBuilding": {
+     "type": "input",
+     "dataSource": "Form.d.tenantBuilding",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 236,
+     "width": 340,
+     "height": 24
+    },
+    "lblTenantPhone": {
+     "type": "text",
+     "text": "電話番号",
+     "left": 340,
+     "top": 276,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantPhone": {
+     "type": "input",
+     "dataSource": "Form.d.tenantPhone",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 272,
+     "width": 200,
+     "height": 24
+    },
+    "lblTenantFax": {
+     "type": "text",
+     "text": "FAX",
+     "left": 340,
+     "top": 312,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantFax": {
+     "type": "input",
+     "dataSource": "Form.d.tenantFax",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 308,
+     "width": 200,
+     "height": 24
+    },
+    "lblTenantMobile": {
+     "type": "text",
+     "text": "携帯電話",
+     "left": 340,
+     "top": 348,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTenantMobile": {
+     "type": "input",
+     "dataSource": "Form.d.tenantMobile",
+     "dataSourceTypeHint": "text",
+     "left": 460,
+     "top": 344,
+     "width": 200,
+     "height": 24
+    }
+   }
+  },
+  {
+   "objects": {
+    "lbContracts": {
+     "type": "listbox",
+     "listboxType": "collection",
+     "dataSource": "Form.contractRows",
+     "currentItemSource": "Form.selectedContract",
+     "left": 340,
+     "top": 80,
+     "width": 400,
+     "height": 420,
+     "rowHeight": "30px",
+     "verticalAlign": "middle",
+     "resizingMode": "legacy",
+     "columns": [
+      {
+       "name": "colName",
+       "dataSource": "This.name",
+       "width": 120,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrName",
+        "text": "契約名"
+       }
+      },
+      {
+       "name": "colStart",
+       "dataSource": "This.startDate",
+       "width": 90,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrStart",
+        "text": "開始日"
+       }
+      },
+      {
+       "name": "colEnd",
+       "dataSource": "This.endDate",
+       "width": 90,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrEnd",
+        "text": "終了日"
+       }
+      },
+      {
+       "name": "colRent",
+       "dataSource": "This.rent",
+       "width": 100,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrRent",
+        "text": "賃料"
+       }
+      }
+     ],
+     "method": "ObjectMethods/lbContracts.4dm",
+     "events": [
+      "onSelectionChange"
+     ]
+    },
+    "btnAddContract": {
+     "type": "button",
+     "text": "契約を追加",
+     "left": 340,
+     "top": 510,
+     "width": 120,
+     "height": 28,
+     "method": "ObjectMethods/btnAddContract.4dm",
+     "events": [
+      "onClick"
+     ]
+    }
+   }
+  },
+  {
+   "objects": {
+    "lblNote": {
+     "type": "text",
+     "text": "物件備考",
+     "left": 340,
+     "top": 60,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpNote": {
+     "type": "input",
+     "dataSource": "Form.d.note",
+     "dataSourceTypeHint": "text",
+     "left": 340,
+     "top": 84,
+     "width": 400,
+     "height": 300,
+     "multiline": "yes",
+     "wordwrap": "normal"
+    }
+   }
+  }
+ ]
+}

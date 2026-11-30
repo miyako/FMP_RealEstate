@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_RealEstate" uuid="B0000000000000000000000000000002" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Settings" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="companyName" uuid="F0010002000000000000000000000000" type="14" id="2"/>
+		<field name="zip" uuid="F0010003000000000000000000000000" type="10" limiting_length="16" id="3"/>
+		<field name="address" uuid="F0010004000000000000000000000000" type="14" id="4"/>
+		<field name="streetNumber" uuid="F0010005000000000000000000000000" type="14" id="5"/>
+		<field name="building" uuid="F0010006000000000000000000000000" type="14" id="6"/>
+		<field name="phone" uuid="F0010007000000000000000000000000" type="10" limiting_length="32" id="7"/>
+		<field name="fax" uuid="F0010008000000000000000000000000" type="10" limiting_length="32" id="8"/>
+		<field name="website" uuid="F0010009000000000000000000000000" type="10" limiting_length="255" id="9"/>
+		<field name="email" uuid="F001000A000000000000000000000000" type="10" limiting_length="255" id="10"/>
+		<field name="invoiceRegNo" uuid="F001000B000000000000000000000000" type="10" limiting_length="32" id="11"/>
+		<field name="baseTaxRate" uuid="F001000C000000000000000000000000" type="6" id="12"/>
+		<field name="bankAccount" uuid="F001000D000000000000000000000000" type="14" id="13"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Customers" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="F0020002000000000000000000000000" type="14" id="2"/>
+		<field name="zip" uuid="F0020003000000000000000000000000" type="10" limiting_length="16" id="3"/>
+		<field name="address" uuid="F0020004000000000000000000000000" type="14" id="4"/>
+		<field name="streetNumber" uuid="F0020005000000000000000000000000" type="14" id="5"/>
+		<field name="building" uuid="F0020006000000000000000000000000" type="14" id="6"/>
+		<field name="phone" uuid="F0020007000000000000000000000000" type="10" limiting_length="32" id="7"/>
+		<field name="fax" uuid="F0020008000000000000000000000000" type="10" limiting_length="32" id="8"/>
+		<field name="mobile" uuid="F0020009000000000000000000000000" type="10" limiting_length="32" id="9"/>
+		<field name="email" uuid="F002000A000000000000000000000000" type="10" limiting_length="255" id="10"/>
+		<field name="note" uuid="F002000B000000000000000000000000" type="14" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="Properties" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="customerID" uuid="F0030002000000000000000000000000" type="4" id="2"/>
+		<field name="name" uuid="F0030003000000000000000000000000" type="14" id="3"/>
+		<field name="zip" uuid="F0030004000000000000000000000000" type="10" limiting_length="16" id="4"/>
+		<field name="address" uuid="F0030005000000000000000000000000" type="14" id="5"/>
+		<field name="streetNumber" uuid="F0030006000000000000000000000000" type="14" id="6"/>
+		<field name="building" uuid="F0030007000000000000000000000000" type="14" id="7"/>
+		<field name="propertyForm" uuid="F0030008000000000000000000000000" type="14" id="8"/>
+		<field name="note" uuid="F0030009000000000000000000000000" type="14" id="9"/>
+		<field name="tenantName" uuid="F003000A000000000000000000000000" type="14" id="10"/>
+		<field name="tenantZip" uuid="F003000B000000000000000000000000" type="10" limiting_length="16" id="11"/>
+		<field name="tenantAddress" uuid="F003000C000000000000000000000000" type="14" id="12"/>
+		<field name="tenantStreetNumber" uuid="F003000D000000000000000000000000" type="14" id="13"/>
+		<field name="tenantBuilding" uuid="F003000E000000000000000000000000" type="14" id="14"/>
+		<field name="tenantPhone" uuid="F003000F000000000000000000000000" type="10" limiting_length="32" id="15"/>
+		<field name="tenantFax" uuid="F0030010000000000000000000000000" type="10" limiting_length="32" id="16"/>
+		<field name="tenantMobile" uuid="F0030011000000000000000000000000" type="10" limiting_length="32" id="17"/>
+		<field name="tenantNote" uuid="F0030012000000000000000000000000" type="14" id="18"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="Contracts" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="propertyID" uuid="F0040002000000000000000000000000" type="4" id="2"/>
+		<field name="customerID" uuid="F0040003000000000000000000000000" type="4" id="3"/>
+		<field name="name" uuid="F0040004000000000000000000000000" type="14" id="4"/>
+		<field name="startDate" uuid="F0040005000000000000000000000000" type="8" id="5"/>
+		<field name="endDate" uuid="F0040006000000000000000000000000" type="8" id="6"/>
+		<field name="rent" uuid="F0040007000000000000000000000000" type="4" id="7"/>
+		<field name="feeRate" uuid="F0040008000000000000000000000000" type="6" id="8"/>
+		<field name="fee" uuid="F0040009000000000000000000000000" type="4" id="9"/>
+		<field name="lastInvoicedDate" uuid="F004000A000000000000000000000000" type="8" id="10"/>
+		<field name="note" uuid="F004000B000000000000000000000000" type="14" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="Invoices" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="customerID" uuid="F0050002000000000000000000000000" type="4" id="2"/>
+		<field name="propertyID" uuid="F0050003000000000000000000000000" type="4" id="3"/>
+		<field name="contractID" uuid="F0050004000000000000000000000000" type="4" id="4"/>
+		<field name="title" uuid="F0050005000000000000000000000000" type="14" id="5"/>
+		<field name="createdDate" uuid="F0050006000000000000000000000000" type="8" id="6"/>
+		<field name="sentDate" uuid="F0050007000000000000000000000000" type="8" id="7"/>
+		<field name="taxRate" uuid="F0050008000000000000000000000000" type="6" id="8"/>
+		<field name="note" uuid="F0050009000000000000000000000000" type="14" id="9"/>
+		<field name="message" uuid="F005000A000000000000000000000000" type="14" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="InvoiceLines" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="invoiceID" uuid="F0060002000000000000000000000000" type="4" id="2"/>
+		<field name="itemName" uuid="F0060003000000000000000000000000" type="14" id="3"/>
+		<field name="qty" uuid="F0060004000000000000000000000000" type="4" id="4"/>
+		<field name="unitPriceEx" uuid="F0060005000000000000000000000000" type="4" id="5"/>
+		<field name="taxRate" uuid="F0060006000000000000000000000000" type="6" id="6"/>
+		<field name="taxPerUnit" uuid="F0060007000000000000000000000000" type="4" id="7"/>
+		<field name="unitPriceInc" uuid="F0060008000000000000000000000000" type="4" id="8"/>
+		<field name="amountEx" uuid="F0060009000000000000000000000000" type="4" id="9"/>
+		<field name="amountInc" uuid="F006000A000000000000000000000000" type="4" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="customer" name_1toN="properties" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0030002000000000000000000000000" name="customerID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Properties"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="property" name_1toN="contracts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0040002000000000000000000000000" name="propertyID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Properties"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="contractCustomer" name_1toN="contracts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0040003000000000000000000000000" name="customerID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="invoiceCustomer" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050002000000000000000000000000" name="customerID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="invoiceProperty" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050003000000000000000000000000" name="propertyID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Properties"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="contract" name_1toN="invoices" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050004000000000000000000000000" name="contractID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="invoice" name_1toN="lines" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0060002000000000000000000000000" name="invoiceID">
+				<table_ref uuid="A0060000000000000000000000000000" name="InvoiceLines"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Settings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Customers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Properties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030002000000000000000000000000" type="3">
+		<field_ref uuid="F0030002000000000000000000000000" name="customerID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Properties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040002000000000000000000000000" type="3">
+		<field_ref uuid="F0040002000000000000000000000000" name="propertyID">
+			<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040003000000000000000000000000" type="3">
+		<field_ref uuid="F0040006000000000000000000000000" name="endDate">
+			<table_ref uuid="A0040000000000000000000000000000" name="Contracts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050002000000000000000000000000" type="3">
+		<field_ref uuid="F0050004000000000000000000000000" name="contractID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050003000000000000000000000000" type="3">
+		<field_ref uuid="F0050006000000000000000000000000" name="createdDate">
+			<table_ref uuid="A0050000000000000000000000000000" name="Invoices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="InvoiceLines"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060002000000000000000000000000" type="3">
+		<field_ref uuid="F0060002000000000000000000000000" name="invoiceID">
+			<table_ref uuid="A0060000000000000000000000000000" name="InvoiceLines"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

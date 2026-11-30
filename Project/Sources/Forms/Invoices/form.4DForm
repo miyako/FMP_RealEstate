@@ -1,0 +1,476 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 1000,
+ "windowMinHeight": 660,
+ "windowMaxWidth": 1000,
+ "windowMaxHeight": 660,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [
+  "onLoad"
+ ],
+ "windowTitle": "請求書一覧",
+ "method": "method.4dm",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "txtHeader": {
+     "type": "text",
+     "text": "請求書一覧",
+     "left": 20,
+     "top": 16,
+     "width": 220,
+     "height": 22,
+     "fontSize": 16,
+     "fontWeight": "bold"
+    },
+    "btnBack": {
+     "type": "button",
+     "text": "戻る",
+     "left": 900,
+     "top": 12,
+     "width": 80,
+     "height": 26,
+     "action": "cancel"
+    },
+    "inpSearch": {
+     "type": "input",
+     "dataSource": "Form.search",
+     "dataSourceTypeHint": "text",
+     "left": 20,
+     "top": 46,
+     "width": 280,
+     "height": 24,
+     "method": "ObjectMethods/inpSearch.4dm",
+     "events": [
+      "onAfterKeystroke"
+     ]
+    },
+    "lbInvoices": {
+     "type": "listbox",
+     "listboxType": "collection",
+     "dataSource": "Form.invoiceRows",
+     "currentItemSource": "Form.selectedRow",
+     "left": 20,
+     "top": 78,
+     "width": 280,
+     "height": 520,
+     "rowHeight": "30px",
+     "verticalAlign": "middle",
+     "resizingMode": "legacy",
+     "columns": [
+      {
+       "name": "colTitle",
+       "dataSource": "This.title",
+       "width": 120,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrTitle",
+        "text": "タイトル"
+       }
+      },
+      {
+       "name": "colCreated",
+       "dataSource": "This.createdDate",
+       "width": 80,
+       "minWidth": 50,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrCreated",
+        "text": "作成日"
+       }
+      },
+      {
+       "name": "colSent",
+       "dataSource": "This.sentDate",
+       "width": 80,
+       "minWidth": 50,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrSent",
+        "text": "送付日"
+       }
+      }
+     ],
+     "method": "ObjectMethods/lbInvoices.4dm",
+     "events": [
+      "onSelectionChange"
+     ]
+    },
+    "btnNew": {
+     "type": "button",
+     "text": "新規",
+     "left": 20,
+     "top": 608,
+     "width": 70,
+     "height": 28,
+     "method": "ObjectMethods/btnNew.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnSave": {
+     "type": "button",
+     "text": "保存",
+     "left": 100,
+     "top": 608,
+     "width": 70,
+     "height": 28,
+     "method": "ObjectMethods/btnSave.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnDelete": {
+     "type": "button",
+     "text": "削除",
+     "left": 180,
+     "top": 608,
+     "width": 70,
+     "height": 28,
+     "method": "ObjectMethods/btnDelete.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnPDF": {
+     "type": "button",
+     "text": "PDF出力",
+     "left": 260,
+     "top": 608,
+     "width": 90,
+     "height": 28,
+     "method": "ObjectMethods/btnPDF.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "lblCustomer": {
+     "type": "text",
+     "text": "顧客",
+     "left": 440,
+     "top": 60,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "dropCustomer": {
+     "type": "dropdown",
+     "dataSource": "Form.customerDrop",
+     "dataSourceTypeHint": "object",
+     "left": 550,
+     "top": 56,
+     "width": 220,
+     "height": 26
+    },
+    "lblProperty": {
+     "type": "text",
+     "text": "物件",
+     "left": 440,
+     "top": 96,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "dropProperty": {
+     "type": "dropdown",
+     "dataSource": "Form.propertyDrop",
+     "dataSourceTypeHint": "object",
+     "left": 550,
+     "top": 92,
+     "width": 220,
+     "height": 26
+    },
+    "lblContract": {
+     "type": "text",
+     "text": "契約",
+     "left": 440,
+     "top": 132,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "dropContract": {
+     "type": "dropdown",
+     "dataSource": "Form.contractDrop",
+     "dataSourceTypeHint": "object",
+     "left": 550,
+     "top": 128,
+     "width": 220,
+     "height": 26
+    },
+    "lblTitle": {
+     "type": "text",
+     "text": "タイトル",
+     "left": 440,
+     "top": 168,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTitle": {
+     "type": "input",
+     "dataSource": "Form.d.title",
+     "dataSourceTypeHint": "text",
+     "left": 550,
+     "top": 164,
+     "width": 220,
+     "height": 24
+    },
+    "lblCreated": {
+     "type": "text",
+     "text": "作成日",
+     "left": 440,
+     "top": 204,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpCreated": {
+     "type": "input",
+     "dataSource": "Form.d.createdDate",
+     "dataSourceTypeHint": "date",
+     "left": 550,
+     "top": 200,
+     "width": 120,
+     "height": 24
+    },
+    "lblSent": {
+     "type": "text",
+     "text": "送付日",
+     "left": 440,
+     "top": 240,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpSent": {
+     "type": "input",
+     "dataSource": "Form.d.sentDate",
+     "dataSourceTypeHint": "date",
+     "left": 550,
+     "top": 236,
+     "width": 120,
+     "height": 24
+    },
+    "lblTaxRate": {
+     "type": "text",
+     "text": "消費税率（%）",
+     "left": 440,
+     "top": 276,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTaxRate": {
+     "type": "input",
+     "dataSource": "Form.d.taxRatePct",
+     "dataSourceTypeHint": "number",
+     "left": 550,
+     "top": 272,
+     "width": 60,
+     "height": 24
+    },
+    "lbLines": {
+     "type": "listbox",
+     "listboxType": "collection",
+     "dataSource": "Form.lineRows",
+     "currentItemSource": "Form.selectedLine",
+     "left": 440,
+     "top": 308,
+     "width": 340,
+     "height": 160,
+     "rowHeight": "30px",
+     "verticalAlign": "middle",
+     "resizingMode": "legacy",
+     "columns": [
+      {
+       "name": "colItem",
+       "dataSource": "This.itemName",
+       "width": 120,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrItem",
+        "text": "項目名"
+       }
+      },
+      {
+       "name": "colQty",
+       "dataSource": "This.qty",
+       "width": 50,
+       "minWidth": 40,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrQty",
+        "text": "数量"
+       }
+      },
+      {
+       "name": "colUnitEx",
+       "dataSource": "This.unitPriceEx",
+       "width": 90,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrUnitEx",
+        "text": "税抜単価"
+       }
+      },
+      {
+       "name": "colAmount",
+       "dataSource": "This.amountEx",
+       "width": 80,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "enterable": false,
+       "header": {
+        "name": "hdrAmount",
+        "text": "税抜金額"
+       }
+      }
+     ]
+    },
+    "btnAddLine": {
+     "type": "button",
+     "text": "行追加",
+     "left": 440,
+     "top": 476,
+     "width": 80,
+     "height": 26,
+     "method": "ObjectMethods/btnAddLine.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnDelLine": {
+     "type": "button",
+     "text": "行削除",
+     "left": 530,
+     "top": 476,
+     "width": 80,
+     "height": 26,
+     "method": "ObjectMethods/btnDelLine.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "lblTotalEx": {
+     "type": "text",
+     "text": "税抜合計",
+     "left": 800,
+     "top": 312,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTotalEx": {
+     "type": "input",
+     "dataSource": "Form.totalExTax",
+     "dataSourceTypeHint": "text",
+     "left": 800,
+     "top": 332,
+     "width": 170,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblTax": {
+     "type": "text",
+     "text": "消費税額",
+     "left": 800,
+     "top": 362,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTax": {
+     "type": "input",
+     "dataSource": "Form.totalTax",
+     "dataSourceTypeHint": "text",
+     "left": 800,
+     "top": 382,
+     "width": 170,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblTotalInc": {
+     "type": "text",
+     "text": "税込合計",
+     "left": 800,
+     "top": 412,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpTotalInc": {
+     "type": "input",
+     "dataSource": "Form.totalIncTax",
+     "dataSourceTypeHint": "text",
+     "left": 800,
+     "top": 432,
+     "width": 170,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "lblMessage": {
+     "type": "text",
+     "text": "通信欄",
+     "left": 440,
+     "top": 512,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpMessage": {
+     "type": "input",
+     "dataSource": "Form.d.message",
+     "dataSourceTypeHint": "text",
+     "left": 440,
+     "top": 532,
+     "width": 530,
+     "height": 50,
+     "multiline": "yes",
+     "wordwrap": "normal"
+    },
+    "lblNote": {
+     "type": "text",
+     "text": "備考",
+     "left": 440,
+     "top": 588,
+     "width": 90,
+     "height": 20,
+     "fontSize": 13
+    },
+    "inpNote": {
+     "type": "input",
+     "dataSource": "Form.d.note",
+     "dataSourceTypeHint": "text",
+     "left": 440,
+     "top": 608,
+     "width": 530,
+     "height": 40,
+     "multiline": "yes",
+     "wordwrap": "normal"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 595,
+ "windowMinHeight": 842,
+ "windowMaxWidth": 595,
+ "windowMaxHeight": 842,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [],
+ "windowTitle": "請求書",
+ "method": "method.4dm",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "sellerText": {
+     "type": "input",
+     "dataSource": "Form.sellerText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 40,
+     "width": 515,
+     "height": 80,
+     "multiline": "yes",
+     "wordwrap": "normal",
+     "enterable": false,
+     "focusable": false
+    },
+    "dateText": {
+     "type": "input",
+     "dataSource": "Form.dateText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 130,
+     "width": 200,
+     "height": 20,
+     "enterable": false,
+     "focusable": false
+    },
+    "customerText": {
+     "type": "input",
+     "dataSource": "Form.customerText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 160,
+     "width": 300,
+     "height": 24,
+     "enterable": false,
+     "focusable": false
+    },
+    "titleText": {
+     "type": "input",
+     "dataSource": "Form.titleText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 200,
+     "width": 515,
+     "height": 30,
+     "enterable": false,
+     "focusable": false,
+     "fontSize": 18,
+     "fontWeight": "bold"
+    },
+    "bodyText": {
+     "type": "input",
+     "dataSource": "Form.bodyText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 240,
+     "width": 515,
+     "height": 460,
+     "multiline": "yes",
+     "wordwrap": "none",
+     "enterable": false,
+     "focusable": false,
+     "fontFamily": "Menlo"
+    },
+    "footerText": {
+     "type": "input",
+     "dataSource": "Form.footerText",
+     "dataSourceTypeHint": "text",
+     "left": 40,
+     "top": 770,
+     "width": 515,
+     "height": 20,
+     "enterable": false,
+     "focusable": false,
+     "fontSize": 9,
+     "stroke": "#888888"
+    }
+   }
+  }
+ ],
+ "destination": "detailPrinter"
+}

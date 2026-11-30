@@ -1,0 +1,166 @@
+{
+  "anchor": "2023-10-09",
+  "settings": {
+    "companyName": "株式会社データファーム",
+    "zip": "4190202",
+    "address": "静岡県富士市久沢",
+    "streetNumber": "55",
+    "building": "",
+    "phone": "0545-32-7876",
+    "fax": "0545-67-8177",
+    "website": "https://datafarm.jp",
+    "email": "info@datafarm.jp",
+    "invoiceRegNo": "T123456789",
+    "baseTaxRate": 0.1,
+    "bankAccount": "イオン銀行　本店\n2023456"
+  },
+  "customers": [
+    {
+      "name": "株式会社データファーム",
+      "zip": "4190202",
+      "address": "静岡県富士市久沢",
+      "streetNumber": "55",
+      "building": "",
+      "phone": "0545-32-7876",
+      "fax": "0545-67-8177",
+      "mobile": "0545-32-7876",
+      "email": "info@datafarm.jp",
+      "note": "備考入力欄になります。"
+    },
+    {
+      "name": "クラリス株式会社",
+      "zip": "",
+      "address": "",
+      "streetNumber": "",
+      "building": "",
+      "phone": "",
+      "fax": "",
+      "mobile": "",
+      "email": "",
+      "note": ""
+    }
+  ],
+  "properties": [
+    {
+      "customerRef": 0,
+      "name": "富士山駐車場",
+      "zip": "4190202",
+      "address": "静岡県富士市久沢",
+      "streetNumber": "55",
+      "building": "",
+      "propertyForm": "駐車場契約",
+      "note": "",
+      "tenantName": "富士山運送株式会社",
+      "tenantZip": "4190202",
+      "tenantAddress": "静岡県富士市久沢",
+      "tenantStreetNumber": "59",
+      "tenantBuilding": "",
+      "tenantPhone": "",
+      "tenantFax": "",
+      "tenantMobile": "",
+      "tenantNote": ""
+    },
+    {
+      "customerRef": 0,
+      "name": "富士山工房",
+      "zip": "4190202",
+      "address": "静岡県富士市久沢",
+      "streetNumber": "34-1",
+      "building": "",
+      "propertyForm": "建物貸付",
+      "note": "",
+      "tenantName": "",
+      "tenantZip": "",
+      "tenantAddress": "",
+      "tenantStreetNumber": "",
+      "tenantBuilding": "",
+      "tenantPhone": "",
+      "tenantFax": "",
+      "tenantMobile": "",
+      "tenantNote": ""
+    }
+  ],
+  "contracts": [
+    {
+      "propertyRef": 0,
+      "name": "契約書テスト",
+      "startDate": "2013-08-04",
+      "endDate": "2023-06-26",
+      "rent": 198000,
+      "feeRate": 0.04,
+      "fee": 7900,
+      "lastInvoicedDate": null,
+      "note": ""
+    },
+    {
+      "propertyRef": 1,
+      "name": "富士山工房　2023",
+      "startDate": "2023-08-28",
+      "endDate": "2030-08-29",
+      "rent": 250000,
+      "feeRate": 0.05,
+      "fee": 12500,
+      "lastInvoicedDate": null,
+      "note": ""
+    }
+  ],
+  "invoices": [
+    {
+      "customerRef": 0,
+      "propertyRef": 0,
+      "contractRef": 0,
+      "title": "富士山駐車場管理費用",
+      "createdDate": "2023-09-04",
+      "sentDate": "2023-09-06",
+      "taxRate": 0.1,
+      "note": "",
+      "message": ""
+    },
+    {
+      "customerRef": 0,
+      "propertyRef": 1,
+      "contractRef": 1,
+      "title": "富士山工房管理費用",
+      "createdDate": "2023-09-04",
+      "sentDate": "2023-09-05",
+      "taxRate": 0.1,
+      "note": "",
+      "message": ""
+    },
+    {
+      "customerRef": 0,
+      "propertyRef": 0,
+      "contractRef": 0,
+      "title": "",
+      "createdDate": "2023-10-09",
+      "sentDate": null,
+      "taxRate": 0.1,
+      "note": "",
+      "message": ""
+    }
+  ],
+  "invoiceLines": [
+    {
+      "invoiceRef": 0,
+      "itemName": "管理料",
+      "qty": 1,
+      "unitPriceEx": 18000,
+      "taxRate": 0.1,
+      "taxPerUnit": 1800,
+      "unitPriceInc": 19800,
+      "amountEx": 18000,
+      "amountInc": 19800
+    },
+    {
+      "invoiceRef": 1,
+      "itemName": "管理料",
+      "qty": 1,
+      "unitPriceEx": 18000,
+      "taxRate": 0.1,
+      "taxPerUnit": 1800,
+      "unitPriceInc": 19800,
+      "amountEx": 18000,
+      "amountInc": 19800
+    }
+  ]
+}
