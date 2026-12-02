@@ -9,8 +9,24 @@ FORMS = os.path.join(ROOT, "Project", "Sources", "Forms")
 def write_form(name, window_title, width, height, pages, events=("onLoad",), destination=None, method=True):
     path = os.path.join(FORMS, name)
     os.makedirs(os.path.join(path, "ObjectMethods"), exist_ok=True)
+    # Light-only design: pin the color scheme so a dark-mode desktop does not
+    # render white default text on the hardcoded light fills.
+    background = {"objects": {}}
+
+    def is_bg(o, w, h):
+        return o.get("type") == "rectangle" and o.get("left") == 0 and o.get("top") == 0 \
+            and o.get("width") == w and o.get("height") == h
+
+    # Full-bleed background: with rightMargin/bottomMargin 0 the form canvas
+    # shrinks to the rightmost/bottommost object, leaving the rest of the
+    # window unpainted (black in dark mode). Paint page 0 edge-to-edge so the
+    # canvas fills the declared window on every page (multi-tab forms too).
+    if not any(is_bg(o, width, height) for page in pages for o in page.values()):
+        background["objects"]["bgRect"] = {"type": "rectangle", "left": 0, "top": 0, "width": width, "height": height,
+                                           "fill": "#FFFFFF", "stroke": "#FFFFFF", "sizingX": "grow", "sizingY": "grow"}
     form = {
         "$4d": {"version": "1", "kind": "form"},
+        "colorScheme": "light",
         "windowSizingX": "fixed",
         "windowSizingY": "fixed",
         "windowMinWidth": width,
@@ -21,11 +37,24 @@ def write_form(name, window_title, width, height, pages, events=("onLoad",), des
         "bottomMargin": 0,
         "events": list(events),
         "windowTitle": window_title,
-        "method": "method.4dm",
-        "pages": [{"objects": {}}] + [{"objects": p} for p in pages],
+        "pages": [background] + [{"objects": p} for p in pages],
     }
+    if method:
+        form["method"] = "method.4dm"
     if destination:
         form["destination"] = destination
+    # Margin rule: every object except a full-bleed background keeps >=20px
+    # from the window edge (the bgRect paints the margin strip).
+    for page in pages:
+        for oname, o in page.items():
+            if o.get("type") == "rectangle" and o.get("left", 1) == 0 and o.get("top", 1) == 0 \
+                    and o.get("width") == width and o.get("height") == height:
+                continue
+            l, t = o.get("left"), o.get("top")
+            r, b = l + o.get("width", 0), t + o.get("height", 0)
+            if not (l >= 20 and t >= 20 and r <= width - 20 and b <= height - 20):
+                raise SystemExit("%s/%s out of margin: L%s T%s R%s B%s (window %sx%s)"
+                                 % (name, oname, l, t, r, b, width, height))
     with open(os.path.join(path, "form.4DForm"), "w", encoding="utf-8") as f:
         json.dump(form, f, ensure_ascii=False, indent=1)
     if method:
@@ -152,15 +181,15 @@ End if
 
 p = {}
 p["bgRect"] = {"type": "rectangle", "top": 0, "left": 0, "width": 560, "height": 420, "fill": "#F4F7F4", "stroke": "#F4F7F4", "sizingX": "grow", "sizingY": "grow"}
-p["txtTitle"] = text_obj("不動産管理", 20, 44, 520, 40, size=30, bold=True, align="center")
-p["txtSub"] = text_obj("4D 移植版 — Claris サンプル App（不動産管理 app0126）", 20, 92, 520, 22, size=13, align="center", stroke="#777777")
-p["btnCustomers"] = btn("顧客一覧", 180, 136, 200, 40, method_name="btnCustomers", size=16)
-p["btnProperties"] = btn("物件一覧", 180, 186, 200, 40, method_name="btnProperties", size=16)
-p["btnContracts"] = btn("契約一覧", 180, 236, 200, 40, method_name="btnContracts", size=16)
-p["btnInvoices"] = btn("請求書一覧", 180, 286, 200, 40, method_name="btnInvoices", size=16)
-p["btnSettings"] = btn("設　定", 180, 336, 200, 40, method_name="btnSettings", size=16)
-p["btnAbout"] = btn("？ About", 30, 382, 100, 30, method_name="btnAbout")
-p["btnClose"] = btn("閉じる", 430, 382, 100, 30, action="cancel")
+p["txtTitle"] = text_obj("不動産管理", 20, 40, 520, 36, size=30, bold=True, align="center")
+p["txtSub"] = text_obj("4D 移植版 — Claris サンプル App（不動産管理 app0126）", 20, 84, 520, 20, size=13, align="center", stroke="#777777")
+p["btnCustomers"] = btn("顧客一覧", 180, 130, 200, 36, method_name="btnCustomers", size=16)
+p["btnProperties"] = btn("物件一覧", 180, 176, 200, 36, method_name="btnProperties", size=16)
+p["btnContracts"] = btn("契約一覧", 180, 222, 200, 36, method_name="btnContracts", size=16)
+p["btnInvoices"] = btn("請求書一覧", 180, 268, 200, 36, method_name="btnInvoices", size=16)
+p["btnSettings"] = btn("設　定", 180, 314, 200, 36, method_name="btnSettings", size=16)
+p["btnAbout"] = btn("？ About", 30, 370, 100, 30, method_name="btnAbout")
+p["btnClose"] = btn("閉じる", 430, 370, 100, 30, action="cancel")
 write_form("Start", "不動産管理", 560, 420, [p], events=("onLoad",), destination="detailScreen")
 
 om("Start", "btnCustomers", """OpenAppWindow("Customers"; "顧客一覧")
@@ -193,8 +222,8 @@ End if
 """
 
 p = {}
-p["txtHeader"] = text_obj("顧客一覧", 20, 16, 220, 22, size=16, bold=True)
-p["btnBack"] = btn("戻る", 900, 12, 80, 26, action="cancel")
+p["txtHeader"] = text_obj("顧客一覧", 20, 20, 220, 22, size=16, bold=True)
+p["btnBack"] = btn("戻る", 900, 20, 80, 26, action="cancel")
 p["inpSearch"] = inp("Form.search", 20, 46, 280, 24, method_name="inpSearch")
 p["inpSearch"]["events"] = ["onAfterKeystroke"]
 p["lbCustomers"] = listbox("Form.customerRows", "Form.selectedRow", 20, 78, 280, 520, [
@@ -267,8 +296,8 @@ End if
 
 # page 0 (background): the list column shows on every tab page
 bg = {}
-bg["txtHeader"] = text_obj("物件一覧", 20, 16, 220, 22, size=16, bold=True)
-bg["btnBack"] = btn("戻る", 900, 12, 80, 26, action="cancel")
+bg["txtHeader"] = text_obj("物件一覧", 20, 20, 220, 22, size=16, bold=True)
+bg["btnBack"] = btn("戻る", 900, 20, 80, 26, action="cancel")
 bg["inpSearch"] = inp("Form.search", 20, 46, 280, 24, method_name="inpSearch")
 bg["inpSearch"]["events"] = ["onAfterKeystroke"]
 bg["lbProperties"] = listbox("Form.propertyRows", "Form.selectedRow", 20, 78, 280, 520, [
@@ -391,8 +420,8 @@ End if
 """
 
 p = {}
-p["txtHeader"] = text_obj("契約一覧", 20, 16, 220, 22, size=16, bold=True)
-p["btnBack"] = btn("戻る", 900, 12, 80, 26, action="cancel")
+p["txtHeader"] = text_obj("契約一覧", 20, 20, 220, 22, size=16, bold=True)
+p["btnBack"] = btn("戻る", 900, 20, 80, 26, action="cancel")
 p["inpSearch"] = inp("Form.search", 20, 46, 280, 24, method_name="inpSearch")
 p["inpSearch"]["events"] = ["onAfterKeystroke"]
 p["lbContracts"] = listbox("Form.contractRows", "Form.selectedRow", 20, 78, 280, 520, [
@@ -471,8 +500,8 @@ End if
 """
 
 p = {}
-p["txtHeader"] = text_obj("請求書一覧", 20, 16, 220, 22, size=16, bold=True)
-p["btnBack"] = btn("戻る", 900, 12, 80, 26, action="cancel")
+p["txtHeader"] = text_obj("請求書一覧", 20, 20, 220, 22, size=16, bold=True)
+p["btnBack"] = btn("戻る", 900, 20, 80, 26, action="cancel")
 p["inpSearch"] = inp("Form.search", 20, 46, 280, 24, method_name="inpSearch")
 p["inpSearch"]["events"] = ["onAfterKeystroke"]
 p["lbInvoices"] = listbox("Form.invoiceRows", "Form.selectedRow", 20, 78, 280, 520, [
@@ -512,10 +541,10 @@ p["lblTax"] = label("消費税額", 800, 362)
 p["inpTax"] = inp("Form.totalTax", 800, 382, 170, read_only=True)
 p["lblTotalInc"] = label("税込合計", 800, 412)
 p["inpTotalInc"] = inp("Form.totalIncTax", 800, 432, 170, read_only=True)
-p["lblMessage"] = label("通信欄", 440, 512)
-p["inpMessage"] = inp("Form.d.message", 440, 532, 530, height=50, multiline="yes", wordwrap="normal")
-p["lblNote"] = label("備考", 440, 588)
-p["inpNote"] = inp("Form.d.note", 440, 608, 530, height=40, multiline="yes", wordwrap="normal")
+p["lblMessage"] = label("通信欄", 440, 506)
+p["inpMessage"] = inp("Form.d.message", 440, 526, 530, height=48, multiline="yes", wordwrap="normal")
+p["lblNote"] = label("備考", 440, 580)
+p["inpNote"] = inp("Form.d.note", 440, 598, 530, height=40, multiline="yes", wordwrap="normal")
 write_form("Invoices", "請求書一覧", 1000, 660, [p])
 
 om("Invoices", "inpSearch", """If (FORM Event.code=On After Keystroke)
@@ -559,8 +588,8 @@ End if
 """
 
 p = {}
-p["txtHeader"] = text_obj("設定", 20, 16, 220, 22, size=16, bold=True)
-p["btnBack"] = btn("戻る", 540, 12, 80, 26, action="cancel")
+p["txtHeader"] = text_obj("設定", 20, 20, 220, 22, size=16, bold=True)
+p["btnBack"] = btn("戻る", 540, 20, 80, 26, action="cancel")
 p["lblCompanyName"] = label("会社名", 20, 60)
 p["inpCompanyName"] = inp("Form.d.companyName", 120, 56, 300)
 p["lblZip"] = label("郵便番号", 20, 96)
@@ -585,7 +614,7 @@ p["lblTaxRate"] = label("基本税率（%）", 20, 420)
 p["inpTaxRate"] = inp("Form.d.baseTaxRatePct", 120, 416, 60, hint="number")
 p["lblBank"] = label("振込先", 20, 456)
 p["inpBank"] = inp("Form.d.bankAccount", 120, 452, 300, height=80, multiline="yes", wordwrap="normal")
-p["btnSave"] = btn("保存", 20, 560, 90, 28, method_name="btnSave")
+p["btnSave"] = btn("保存", 20, 548, 90, 28, method_name="btnSave")
 write_form("Settings", "設定", 640, 600, [p])
 
 om("Settings", "btnSave", """SettingsSave(New object("event"; FORM Event))

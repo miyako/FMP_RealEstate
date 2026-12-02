@@ -94,6 +94,18 @@ shifted so the demo is live on any day (see *Date shift* below).
 * **JSON `\n` parses to LF**, not the CR that 4D text conventions assume —
   assert on `Position()` of substrings, never on exact line-break
   composition (the 振込先 `イオン銀行　本店\n2023456` needed exactly that).
+* **Pin `colorScheme` on light-only forms.** Without the form-level
+  `"colorScheme": "light"` the form follows the system appearance: on a
+  dark-mode desktop the default text renders white on top of the hardcoded
+  light fills — white font on white background, reported by the user, with
+  no error anywhere.
+* **A form canvas shrinks to its rightmost/bottommost object** when
+  `rightMargin`/`bottomMargin` are 0 and no full-bleed background rectangle
+  exists: the list forms declared 1000×660 windows but their canvas was
+  980×636, so the window showed unpainted (black) strips and the edge
+  buttons appeared to touch the window frame. Every form now carries a
+  full-bleed background on page 0 (visible on all tab pages), and the
+  generator asserts a ≥20px inset for every other object.
 
 ## Layout
 

@@ -3,6 +3,7 @@
   "version": "1",
   "kind": "form"
  },
+ "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 595,
@@ -13,10 +14,21 @@
  "bottomMargin": 0,
  "events": [],
  "windowTitle": "請求書",
- "method": "method.4dm",
  "pages": [
   {
-   "objects": {}
+   "objects": {
+    "bgRect": {
+     "type": "rectangle",
+     "left": 0,
+     "top": 0,
+     "width": 595,
+     "height": 842,
+     "fill": "#FFFFFF",
+     "stroke": "#FFFFFF",
+     "sizingX": "grow",
+     "sizingY": "grow"
+    }
+   }
   },
   {
    "objects": {

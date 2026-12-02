@@ -3,6 +3,7 @@
   "version": "1",
   "kind": "form"
  },
+ "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 1000,
@@ -15,10 +16,21 @@
   "onLoad"
  ],
  "windowTitle": "物件一覧",
- "method": "method.4dm",
  "pages": [
   {
-   "objects": {}
+   "objects": {
+    "bgRect": {
+     "type": "rectangle",
+     "left": 0,
+     "top": 0,
+     "width": 1000,
+     "height": 660,
+     "fill": "#FFFFFF",
+     "stroke": "#FFFFFF",
+     "sizingX": "grow",
+     "sizingY": "grow"
+    }
+   }
   },
   {
    "objects": {
@@ -26,7 +38,7 @@
      "type": "text",
      "text": "物件一覧",
      "left": 20,
-     "top": 16,
+     "top": 20,
      "width": 220,
      "height": 22,
      "fontSize": 16,
@@ -36,7 +48,7 @@
      "type": "button",
      "text": "戻る",
      "left": 900,
-     "top": 12,
+     "top": 20,
      "width": 80,
      "height": 26,
      "action": "cancel"
@@ -703,5 +715,6 @@
     }
    }
   }
- ]
+ ],
+ "method": "method.4dm"
 }

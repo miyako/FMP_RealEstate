@@ -2,6 +2,12 @@
 // Run: tool4d --project=... --skip-onstartup --startup-method=Test_All
 // Gates on the "PASS Test_All" stdout marker; the exit code proves nothing
 // (a failed ASSERT still exits 0 on 21.2 LTS).
+//
+// The test WIPES and re-seeds the demo data first: the seed shifts every
+// date by "Current date - 2023-10-09" at seed time, so assertions like
+// "the draft invoice is dated today" only hold against a fresh seed —
+// on a data file seeded yesterday they fail. Demo data only; never point
+// this at a data file you care about.
 
 var $settings : 4D.Entity
 var $customers : 4D.EntitySelection
@@ -18,8 +24,17 @@ var $path : Text
 var $ok : Boolean
 var $status : Object
 
-// ---- seed ----
-SeedIfNeeded()
+// ---- wipe and re-seed (fresh anchor shift) ----
+// (entitySelection.drop() returns the selection, not a status object —
+// no success attribute to check here, unlike entity.drop())
+ds.InvoiceLines.all().drop()
+ds.Invoices.all().drop()
+ds.Contracts.all().drop()
+ds.Properties.all().drop()
+ds.Customers.all().drop()
+ds.Settings.all().drop()
+ASSERT(ds.Settings.all().length=0; "tables wiped")
+SeedSampleData(New object())
 $settings:=ds.Settings.all().first()
 ASSERT($settings#Null; "settings seeded")
 ASSERT($settings.companyName="株式会社データファーム"; "companyName verbatim")

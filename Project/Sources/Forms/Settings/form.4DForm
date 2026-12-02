@@ -3,6 +3,7 @@
   "version": "1",
   "kind": "form"
  },
+ "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 640,
@@ -15,10 +16,21 @@
   "onLoad"
  ],
  "windowTitle": "設定",
- "method": "method.4dm",
  "pages": [
   {
-   "objects": {}
+   "objects": {
+    "bgRect": {
+     "type": "rectangle",
+     "left": 0,
+     "top": 0,
+     "width": 640,
+     "height": 600,
+     "fill": "#FFFFFF",
+     "stroke": "#FFFFFF",
+     "sizingX": "grow",
+     "sizingY": "grow"
+    }
+   }
   },
   {
    "objects": {
@@ -26,7 +38,7 @@
      "type": "text",
      "text": "設定",
      "left": 20,
-     "top": 16,
+     "top": 20,
      "width": 220,
      "height": 22,
      "fontSize": 16,
@@ -36,7 +48,7 @@
      "type": "button",
      "text": "戻る",
      "left": 540,
-     "top": 12,
+     "top": 20,
      "width": 80,
      "height": 26,
      "action": "cancel"
@@ -263,7 +275,7 @@
      "type": "button",
      "text": "保存",
      "left": 20,
-     "top": 560,
+     "top": 548,
      "width": 90,
      "height": 28,
      "method": "ObjectMethods/btnSave.4dm",
@@ -273,5 +285,6 @@
     }
    }
   }
- ]
+ ],
+ "method": "method.4dm"
 }

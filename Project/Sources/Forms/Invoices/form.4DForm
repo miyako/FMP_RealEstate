@@ -3,6 +3,7 @@
   "version": "1",
   "kind": "form"
  },
+ "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 1000,
@@ -15,10 +16,21 @@
   "onLoad"
  ],
  "windowTitle": "請求書一覧",
- "method": "method.4dm",
  "pages": [
   {
-   "objects": {}
+   "objects": {
+    "bgRect": {
+     "type": "rectangle",
+     "left": 0,
+     "top": 0,
+     "width": 1000,
+     "height": 660,
+     "fill": "#FFFFFF",
+     "stroke": "#FFFFFF",
+     "sizingX": "grow",
+     "sizingY": "grow"
+    }
+   }
   },
   {
    "objects": {
@@ -26,7 +38,7 @@
      "type": "text",
      "text": "請求書一覧",
      "left": 20,
-     "top": 16,
+     "top": 20,
      "width": 220,
      "height": 22,
      "fontSize": 16,
@@ -36,7 +48,7 @@
      "type": "button",
      "text": "戻る",
      "left": 900,
-     "top": 12,
+     "top": 20,
      "width": 80,
      "height": 26,
      "action": "cancel"
@@ -434,7 +446,7 @@
      "type": "text",
      "text": "通信欄",
      "left": 440,
-     "top": 512,
+     "top": 506,
      "width": 90,
      "height": 20,
      "fontSize": 13
@@ -444,9 +456,9 @@
      "dataSource": "Form.d.message",
      "dataSourceTypeHint": "text",
      "left": 440,
-     "top": 532,
+     "top": 526,
      "width": 530,
-     "height": 50,
+     "height": 48,
      "multiline": "yes",
      "wordwrap": "normal"
     },
@@ -454,7 +466,7 @@
      "type": "text",
      "text": "備考",
      "left": 440,
-     "top": 588,
+     "top": 580,
      "width": 90,
      "height": 20,
      "fontSize": 13
@@ -464,7 +476,7 @@
      "dataSource": "Form.d.note",
      "dataSourceTypeHint": "text",
      "left": 440,
-     "top": 608,
+     "top": 598,
      "width": 530,
      "height": 40,
      "multiline": "yes",
@@ -472,5 +484,6 @@
     }
    }
   }
- ]
+ ],
+ "method": "method.4dm"
 }
