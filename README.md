@@ -7,8 +7,8 @@ dumped with [`fmp2json`](https://github.com/miyako/skills) and the schema,
 sample data and behaviour were re-created as native 4D ORDA + list-detail
 forms.
 
-![Start](docs/previews/start.png)
-![Invoices](docs/previews/invoices.png)
+![Start](docs/previews/light/start.png)
+![Invoices](docs/previews/light/invoices.png)
 
 ## Running
 
@@ -94,11 +94,27 @@ shifted so the demo is live on any day (see *Date shift* below).
 * **JSON `\n` parses to LF**, not the CR that 4D text conventions assume —
   assert on `Position()` of substrings, never on exact line-break
   composition (the 振込先 `イオン銀行　本店\n2023456` needed exactly that).
-* **Pin `colorScheme` on light-only forms.** Without the form-level
-  `"colorScheme": "light"` the form follows the system appearance: on a
-  dark-mode desktop the default text renders white on top of the hardcoded
-  light fills — white font on white background, reported by the user, with
-  no error anywhere.
+* **Dark mode needs painted surfaces in CSS, not a `colorScheme` pin.**
+  The first fix pinned `"colorScheme": "light"` — correct but a dead end:
+  the app ignored the user's dark desktop. The real rule: leave
+  `colorScheme` unset so native widgets and default text follow the
+  system, and give every painted surface (the full-bleed background, muted
+  captions) a class whose light/dark pair lives in `styleSheets.css`
+  (`prefers-color-scheme` media queries). A JSON `fill` beats any CSS
+  rule, so the hex values had to leave the form JSON entirely.
+* **List box columns must leave room for the vertical scroll bar.** With
+  `resizingMode: "legacy"` and column widths summing exactly to the list
+  box width, the ~15px vertical scroll bar pushes the last column out and
+  a permanent horizontal scroll bar appears (user report on 顧客一覧).
+  Fixed-size windows use the documented fitted exception:
+  `resizingMode: "rightToLeft"`, `scrollbarHorizontal: "hidden"`, column
+  widths summing to list box width − 15.
+* **Buttons need `height` removed, not raised.** Under Liquid Glass a push
+  button renders the rounded translucent variant only at ≥27px, and a
+  `height` in the form JSON would override any stylesheet. All buttons
+  carry `class: "default"` with no height; `styleSheets_mac.css` sets
+  27px under `form-theme: liquid-glass` and 23px under `mac-classic`.
+  Dropdowns keep their height in the JSON (27px).
 * **A form canvas shrinks to its rightmost/bottommost object** when
   `rightMargin`/`bottomMargin` are 0 and no full-bleed background rectangle
   exists: the list forms declared 1000×660 windows but their canvas was
@@ -112,7 +128,7 @@ shifted so the demo is live on any day (see *Date shift* below).
 * `Project/` — the 4D project (catalog, forms, methods, classes).
 * `Resources/seed.json` — the sample data, verbatim from the dump.
 * `fmp.json` — the `fmp2json` dump of the original file (reference).
-* `docs/previews/` — runtime captures of every screen (4D 21.2, macOS).
+* `docs/previews/light/` and `docs/previews/dark/` — runtime captures of every screen in both appearances (4D 21.2, macOS 26, Liquid Glass).
 * `gen_forms.py` — the generator that wrote the seven forms and their object
   methods; kept as a development tool (`python3 gen_forms.py` regenerates
   `Project/Sources/Forms/`), not part of the shipped project.

@@ -3,7 +3,6 @@
   "version": "1",
   "kind": "form"
  },
- "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 595,
@@ -23,8 +22,7 @@
      "top": 0,
      "width": 595,
      "height": 842,
-     "fill": "#FFFFFF",
-     "stroke": "#FFFFFF",
+     "class": "page-bg",
      "sizingX": "grow",
      "sizingY": "grow"
     }

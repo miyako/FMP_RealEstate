@@ -1,0 +1,13 @@
+/* FMP_RealEstate 不動産管理 — macOS control heights per form theme.
+   Heights live here so Liquid Glass renders the rounded variant (>=27px);
+   the form JSON carries no button height, which would override this sheet. */
+
+@media (form-theme: liquid-glass) {
+  .default { height: 27px; }
+  button.default { height: 27px; }
+}
+
+@media (form-theme: mac-classic) {
+  .default { height: 23px; }
+  button.default { height: 23px; }
+}

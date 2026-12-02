@@ -4,6 +4,8 @@ If (Form.d=Null) || (Form.d.isNew) || (Form.d.ID=Null)
 Else
 	$path:=Folder(fk desktop folder).platformPath+"請求書_"+String(Form.d.ID)+".pdf"
 	If (InvoiceExportPDF(Form.d.ID; $path))
-		ALERT("PDF を保存しました。\n"+$path)
+		OPEN URL($path)  // opens in the OS default viewer (Preview on macOS)
+	Else
+		ALERT("PDF の出力に失敗しました。")
 	End if
 End if

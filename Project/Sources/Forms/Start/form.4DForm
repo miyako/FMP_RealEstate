@@ -3,7 +3,6 @@
   "version": "1",
   "kind": "form"
  },
- "colorScheme": "light",
  "windowSizingX": "fixed",
  "windowSizingY": "fixed",
  "windowMinWidth": 560,
@@ -28,8 +27,7 @@
      "left": 0,
      "width": 560,
      "height": 420,
-     "fill": "#F4F7F4",
-     "stroke": "#F4F7F4",
+     "class": "page-bg-tint",
      "sizingX": "grow",
      "sizingY": "grow"
     },
@@ -52,8 +50,8 @@
      "width": 520,
      "height": 20,
      "fontSize": 13,
-     "textAlign": "center",
-     "stroke": "#777777"
+     "class": "muted",
+     "textAlign": "center"
     },
     "btnCustomers": {
      "type": "button",
@@ -61,7 +59,7 @@
      "left": 180,
      "top": 130,
      "width": 200,
-     "height": 36,
+     "class": "default",
      "fontSize": 16,
      "method": "ObjectMethods/btnCustomers.4dm",
      "events": [
@@ -74,7 +72,7 @@
      "left": 180,
      "top": 176,
      "width": 200,
-     "height": 36,
+     "class": "default",
      "fontSize": 16,
      "method": "ObjectMethods/btnProperties.4dm",
      "events": [
@@ -87,7 +85,7 @@
      "left": 180,
      "top": 222,
      "width": 200,
-     "height": 36,
+     "class": "default",
      "fontSize": 16,
      "method": "ObjectMethods/btnContracts.4dm",
      "events": [
@@ -100,7 +98,7 @@
      "left": 180,
      "top": 268,
      "width": 200,
-     "height": 36,
+     "class": "default",
      "fontSize": 16,
      "method": "ObjectMethods/btnInvoices.4dm",
      "events": [
@@ -113,7 +111,7 @@
      "left": 180,
      "top": 314,
      "width": 200,
-     "height": 36,
+     "class": "default",
      "fontSize": 16,
      "method": "ObjectMethods/btnSettings.4dm",
      "events": [
@@ -126,7 +124,7 @@
      "left": 30,
      "top": 370,
      "width": 100,
-     "height": 30,
+     "class": "default",
      "method": "ObjectMethods/btnAbout.4dm",
      "events": [
       "onClick"
@@ -138,7 +136,7 @@
      "left": 430,
      "top": 370,
      "width": 100,
-     "height": 30,
+     "class": "default",
      "action": "cancel"
     }
    }

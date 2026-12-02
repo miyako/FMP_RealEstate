@@ -4,13 +4,14 @@ import json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 FORMS = os.path.join(ROOT, "Project", "Sources", "Forms")
+SOURCES = os.path.join(ROOT, "Project", "Sources")
 
 
 def write_form(name, window_title, width, height, pages, events=("onLoad",), destination=None, method=True):
     path = os.path.join(FORMS, name)
     os.makedirs(os.path.join(path, "ObjectMethods"), exist_ok=True)
-    # Light-only design: pin the color scheme so a dark-mode desktop does not
-    # render white default text on the hardcoded light fills.
+    # Dark mode: the color scheme follows the system; every painted surface
+    # carries a class whose light/dark pair lives in styleSheets.css.
     background = {"objects": {}}
 
     def is_bg(o, w, h):
@@ -23,10 +24,9 @@ def write_form(name, window_title, width, height, pages, events=("onLoad",), des
     # canvas fills the declared window on every page (multi-tab forms too).
     if not any(is_bg(o, width, height) for page in pages for o in page.values()):
         background["objects"]["bgRect"] = {"type": "rectangle", "left": 0, "top": 0, "width": width, "height": height,
-                                           "fill": "#FFFFFF", "stroke": "#FFFFFF", "sizingX": "grow", "sizingY": "grow"}
+                                           "class": "page-bg", "sizingX": "grow", "sizingY": "grow"}
     form = {
         "$4d": {"version": "1", "kind": "form"},
-        "colorScheme": "light",
         "windowSizingX": "fixed",
         "windowSizingY": "fixed",
         "windowMinWidth": width,
@@ -51,7 +51,8 @@ def write_form(name, window_title, width, height, pages, events=("onLoad",), des
                     and o.get("width") == width and o.get("height") == height:
                 continue
             l, t = o.get("left"), o.get("top")
-            r, b = l + o.get("width", 0), t + o.get("height", 0)
+            h = o.get("height", BUTTON_HEIGHT if o.get("type") == "button" else 0)
+            r, b = l + o.get("width", 0), t + h
             if not (l >= 20 and t >= 20 and r <= width - 20 and b <= height - 20):
                 raise SystemExit("%s/%s out of margin: L%s T%s R%s B%s (window %sx%s)"
                                  % (name, oname, l, t, r, b, width, height))
@@ -62,6 +63,53 @@ def write_form(name, window_title, width, height, pages, events=("onLoad",), des
             f.write(form_methods.get(name, ""))
 
 
+# ---------------------------------------------------------------- stylesheets
+
+STYLE_SHEETS_CSS = """/* FMP_RealEstate 不動産管理 — cross-platform sheet.
+   Colours live here in light/dark pairs; the forms carry classes only. */
+
+@media (prefers-color-scheme: light) {
+  .page-bg { fill: #FFFFFF; stroke: #FFFFFF; }
+  rectangle.page-bg { fill: #FFFFFF; stroke: #FFFFFF; }
+  .page-bg-tint { fill: #F4F7F4; stroke: #F4F7F4; }
+  rectangle.page-bg-tint { fill: #F4F7F4; stroke: #F4F7F4; }
+  .muted { stroke: #777777; }
+  text.muted { stroke: #777777; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .page-bg { fill: #1E1E1E; stroke: #1E1E1E; }
+  rectangle.page-bg { fill: #1E1E1E; stroke: #1E1E1E; }
+  .page-bg-tint { fill: #23282E; stroke: #23282E; }
+  rectangle.page-bg-tint { fill: #23282E; stroke: #23282E; }
+  .muted { stroke: #A0A0A0; }
+  text.muted { stroke: #A0A0A0; }
+}
+"""
+
+STYLE_SHEETS_MAC_CSS = """/* FMP_RealEstate 不動産管理 — macOS control heights per form theme.
+   Heights live here so Liquid Glass renders the rounded variant (>=27px);
+   the form JSON carries no button height, which would override this sheet. */
+
+@media (form-theme: liquid-glass) {
+  .default { height: 27px; }
+  button.default { height: 27px; }
+}
+
+@media (form-theme: mac-classic) {
+  .default { height: 23px; }
+  button.default { height: 23px; }
+}
+"""
+
+
+def write_style_sheets():
+    with open(os.path.join(SOURCES, "styleSheets.css"), "w", encoding="utf-8") as f:
+        f.write(STYLE_SHEETS_CSS)
+    with open(os.path.join(SOURCES, "styleSheets_mac.css"), "w", encoding="utf-8") as f:
+        f.write(STYLE_SHEETS_MAC_CSS)
+
+
 form_methods = {}
 
 
@@ -69,8 +117,10 @@ def obj(name, spec):
     return (name, spec)
 
 
-def text_obj(text, left, top, width, height, size=13, bold=False, align=None, stroke=None):
+def text_obj(text, left, top, width, height, size=13, bold=False, align=None, stroke=None, cls=None):
     s = {"type": "text", "text": text, "left": left, "top": top, "width": width, "height": height, "fontSize": size}
+    if cls:
+        s["class"] = cls
     if bold:
         s["fontWeight"] = "bold"
     if align:
@@ -105,8 +155,13 @@ def inp(source, left, top, width, height=24, hint="text", enterable=True, multil
     return s
 
 
+BUTTON_HEIGHT = 27  # Liquid Glass threshold; actual height comes from styleSheets_mac.css
+
+
 def btn(text, left, top, width, height=28, method_name=None, action=None, size=None, bold=False, default=False):
-    s = {"type": "button", "text": text, "left": left, "top": top, "width": width, "height": height}
+    # height is set by CSS per form theme (liquid-glass 27px / mac-classic 23px);
+    # a height in the form JSON would override the stylesheet, so it is not written.
+    s = {"type": "button", "text": text, "left": left, "top": top, "width": width, "class": "default"}
     if size:
         s["fontSize"] = size
     if bold:
@@ -122,8 +177,24 @@ def btn(text, left, top, width, height=28, method_name=None, action=None, size=N
 
 
 def listbox(source, current, left, top, width, height, columns, method_name=None, events=("onSelectionChange",), row_height="30px"):
+    # Fitted exception (4dform listbox.md): in a fixed-size window the column
+    # widths must sum to list box width - vertical scroll bar (~15px) or a
+    # permanent horizontal scroll bar appears. rightToLeft + hidden horizontal
+    # scroll bar keeps the columns fitted; the window is fixed, so the
+    # rightToLeft resize drift does not arise.
+    target = width - 15
+    total = sum(c["width"] for c in columns)
+    scaled = []
+    acc = 0
+    for i, c in enumerate(columns):
+        if i < len(columns) - 1:
+            w = int(round(c["width"] * target / total))
+            acc += w
+        else:
+            w = target - acc
+        scaled.append(dict(c, width=max(w, c.get("minWidth", 40))))
     cols = []
-    for c in columns:
+    for c in scaled:
         col = {
             "name": c["name"],
             "dataSource": c["dataSource"],
@@ -144,7 +215,10 @@ def listbox(source, current, left, top, width, height, columns, method_name=None
         "left": left, "top": top, "width": width, "height": height,
         "rowHeight": row_height,
         "verticalAlign": "middle",
-        "resizingMode": "legacy",
+        "resizingMode": "rightToLeft",
+        "scrollbarHorizontal": "hidden",
+        "fill": "automatic",
+        "alternateFill": "automaticAlternate",
         "columns": cols,
     }
     if method_name:
@@ -153,7 +227,7 @@ def listbox(source, current, left, top, width, height, columns, method_name=None
     return s
 
 
-def drop(source, left, top, width, height=26, method_name=None, events=None):
+def drop(source, left, top, width, height=27, method_name=None, events=None):
     s = {"type": "dropdown", "dataSource": source, "dataSourceTypeHint": "object", "left": left, "top": top, "width": width, "height": height}
     if method_name:
         s["method"] = "ObjectMethods/%s.4dm" % method_name
@@ -180,9 +254,9 @@ End if
 """
 
 p = {}
-p["bgRect"] = {"type": "rectangle", "top": 0, "left": 0, "width": 560, "height": 420, "fill": "#F4F7F4", "stroke": "#F4F7F4", "sizingX": "grow", "sizingY": "grow"}
+p["bgRect"] = {"type": "rectangle", "top": 0, "left": 0, "width": 560, "height": 420, "class": "page-bg-tint", "sizingX": "grow", "sizingY": "grow"}
 p["txtTitle"] = text_obj("不動産管理", 20, 40, 520, 36, size=30, bold=True, align="center")
-p["txtSub"] = text_obj("4D 移植版 — Claris サンプル App（不動産管理 app0126）", 20, 84, 520, 20, size=13, align="center", stroke="#777777")
+p["txtSub"] = text_obj("4D 移植版 — Claris サンプル App（不動産管理 app0126）", 20, 84, 520, 20, size=13, align="center", cls="muted")
 p["btnCustomers"] = btn("顧客一覧", 180, 130, 200, 36, method_name="btnCustomers", size=16)
 p["btnProperties"] = btn("物件一覧", 180, 176, 200, 36, method_name="btnProperties", size=16)
 p["btnContracts"] = btn("契約一覧", 180, 222, 200, 36, method_name="btnContracts", size=16)
@@ -190,6 +264,7 @@ p["btnInvoices"] = btn("請求書一覧", 180, 268, 200, 36, method_name="btnInv
 p["btnSettings"] = btn("設　定", 180, 314, 200, 36, method_name="btnSettings", size=16)
 p["btnAbout"] = btn("？ About", 30, 370, 100, 30, method_name="btnAbout")
 p["btnClose"] = btn("閉じる", 430, 370, 100, 30, action="cancel")
+write_style_sheets()
 write_form("Start", "不動産管理", 560, 420, [p], events=("onLoad",), destination="detailScreen")
 
 om("Start", "btnCustomers", """OpenAppWindow("Customers"; "顧客一覧")
@@ -573,7 +648,9 @@ If (Form.d=Null) || (Form.d.isNew) || (Form.d.ID=Null)
 Else
 	$path:=Folder(fk desktop folder).platformPath+"請求書_"+String(Form.d.ID)+".pdf"
 	If (InvoiceExportPDF(Form.d.ID; $path))
-		ALERT("PDF を保存しました。\\n"+$path)
+		OPEN URL($path)  // opens in the OS default viewer (Preview on macOS)
+	Else
+		ALERT("PDF の出力に失敗しました。")
 	End if
 End if
 """)
